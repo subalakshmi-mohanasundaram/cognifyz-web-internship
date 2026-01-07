@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Level 1 Task 2 - JavaScript</title>
+  <style>
+    body {
+    background-color: cadetblue;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    button {
+      background-color:lightgoldenrodyellow;
+      color: black;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 10px; 
+    }
+    input, select {
+      padding: 8px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Level 1 Task 2 - JavaScript</h2>
+
+  <!-- Task 1: Button color change -->
+  <h3>Task 1: Button Color Change</h3>
+  <button id="colorBtn">Click Me to Change Color</button>
+
+  <!-- Task 2: Greeting -->
+  <h3>Task 2: Greeting Message</h3>
+  <button onclick="showGreeting()">Show Greeting</button>
+
+  <!-- Task 3: Calculator with switch -->
+  <h3>Task 3: Simple Calculator</h3>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <select id="operator">
+    <option value="add">Add</option>
+    <option value="sub">Subtract</option>
+    <option value="mul">Multiply</option>
+    <option value="div">Divide</option>
+  </select>
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    // Task 1: Change button color
+    let btn = document.getElementById("colorBtn");
+    btn.onclick = function () {
+      btn.style.backgroundColor = "lightgreen";
+    };
+
+    // Task 2: Greeting message
+    function showGreeting() {
+      let hours = new Date().getHours();
+      if (hours < 12) {
+        alert("Good Morning!");
+      } else if (hours < 18) {
+        alert("Good Afternoon!");
+      } else {
+        alert("Good Evening!");
+      }
+    }
+
+    // Task 3: Calculator using switch
+    function calculate() {
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("operator").value;
+      let result;
+
+      switch (op) {
+        case "add":
+          result = n1 + n2;
+          break;
+        case "sub":
+          result = n1 - n2;
+          break;
+        case "mul":
+          result = n1 * n2;
+          break;
+        case "div":
+          result = n2 !== 0 ? n1 / n2 : "Cannot divide by zero";
+          break;
+        default:
+          result = "Invalid operation";
+      }
+
+      document.getElementById("result").innerText = "Result: " + result;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 Task 2 - Responsive Design</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: lightgoldenrodyellow;
+    }
+
+    
+    nav {
+      display: flex;
+      justify-content:space-between;
+      align-items: center;
+      background-color: #693838;
+      padding: 10px 20px;
+      color: white;
+      position: relative;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    nav .logo {
+        font-family: 'Times New Roman', Times, serif;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav .menu a {
+      color: white;
+      text-decoration:none;
+      margin-left: 20px;
+      font-size: 20px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    nav .menu a:hover {
+      color:violet;
+    }
+
+    
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .content h1 {
+        font-family:cursive;
+      font-size: 36px;
+      margin-bottom: 15px;
+      text-decoration:underline #32ccff;
+    
+    }
+
+    .content p {
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    /* Media Queries for Responsive Design */
+    @media (max-width: 768px) {
+      nav .menu {
+        display: none; 
+        flex-direction:column;
+        position:fixed;
+        top: 20px;
+        left: 0;
+        width: 100%;
+        background-color: #4b2e2e;
+      }
+
+      nav .menu a {
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .hamburger {
+        display: block; 
+      }
+
+      nav.active .menu {
+        display: flex; 
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo">Responsive Design</div>
+    <div class="menu" id="menu">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>Welcome to My Responsive Website</h1>
+    <p>This webpage adapts to desktop, tablet, and mobile screens.</p>
+    <p>Resize the window or open on a mobile device to see the hamburger menu in action.</p>
+  </div>
+
+  <!-- JavaScript for Hamburger Toggle -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.getElementById('navbar');
+
+    hamburger.addEventListener('click', () => {
+      navbar.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
